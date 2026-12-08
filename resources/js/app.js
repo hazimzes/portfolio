@@ -323,7 +323,7 @@
             ctx.globalCompositeOperation = 'lighter';
             particles.forEach((particle) => {
                 if (!particle.glow) return;
-                const pulse = 0.45 + (Math.sin(now * 0.002 + particle.phase) + 1) * 0.27;
+                const pulse = 0.78;
                 ctx.globalAlpha = pulse;
                 ctx.fillStyle = 'rgba(255, 220, 164, .95)';
                 ctx.fillRect(particle.home.x - 1, particle.home.y - 1, particle.size + 2, particle.size + 2);
@@ -354,7 +354,10 @@
         if (morphing && progress >= 1) {
             morphing = false;
             introComplete = true;
+            requestAnimationFrame(draw);
+            return;
         }
+        if (introComplete) return;
         requestAnimationFrame(draw);
     }
 
