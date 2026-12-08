@@ -63,3 +63,5 @@
 @media(max-width:800px){.story-astral-mark{left:auto;top:auto}.hero-lightning{opacity:.24}}
 .marquee-star{width:13px!important;height:13px;margin:0 28px!important;background:var(--orange);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);font-size:0!important}
 @media(max-width:800px){.marquee-star{width:10px!important;height:10px;margin:0 16px!important}}
+.button-arrow{display:inline-block;width:9px;height:9px;margin-left:8px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:translateY(1px)}
+.button-arrow:after{content:'';display:block;width:12px;height:1px;background:currentColor;transform:translate(-4px,3px) rotate(-45deg);transform-origin:center}
