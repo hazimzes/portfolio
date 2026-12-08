@@ -40,7 +40,39 @@
         { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
 
-    document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+    document.querySelectorAll('.fade-in, .section-heading, .project-card, .experience-row, .education-row, .skill-group, .contact-bottom').forEach((el) => {
+        el.classList.add('reveal');
+        observer.observe(el);
+    });
+})();
+
+
+/* ─────────────────────────────────────────────────────────
+   3. ANALOG PARALLAX — restrained image movement
+───────────────────────────────────────────────────────── */
+(function initAnalogParallax() {
+    const images = document.querySelectorAll('.project-image img');
+    if (!images.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let ticking = false;
+    function update() {
+        const viewport = window.innerHeight;
+        images.forEach((image) => {
+            const rect = image.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > viewport) return;
+            const offset = ((rect.top + rect.height / 2 - viewport / 2) / viewport) * -5;
+            image.style.setProperty('--parallax-y', `${offset}px`);
+        });
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(update);
+            ticking = true;
+        }
+    }, { passive: true });
+    update();
 })();
 
 
@@ -96,7 +128,7 @@
                 if (entry.isIntersecting) {
                     navLinks.forEach((link) => {
                         link.style.color = '';
-                        if (link.getAttribute('href') === `#${entry.target.id}`) {
+                        if (new URL(link.href, window.location.href).hash === `#${entry.target.id}`) {
                             link.style.color = '#ff572d';
                         }
                     });

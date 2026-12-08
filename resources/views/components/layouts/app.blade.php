@@ -22,8 +22,9 @@
 </head>
 <body class="bg-grid min-h-screen antialiased font-mono text-white">
 
-    <!-- CRT Scan Line Effect -->
-    <div class="scan-line"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="light-leak light-leak-one" aria-hidden="true"></div>
+    <div class="light-leak light-leak-two" aria-hidden="true"></div>
 
     <!-- Main Content -->
     {{ $slot }}
