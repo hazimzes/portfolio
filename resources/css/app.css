@@ -43,7 +43,9 @@
 /* Final polish */
 .experience-section,.education-section{background:var(--navy-deep)}
 .experience-section,.education-section{background:var(--navy)}
-.film-grain{opacity:.1;mix-blend-mode:screen;background-size:180px 180px}
+.experience-section,.education-section{background:transparent}
+.story-copy{max-width:620px}
+.film-grain{inset:-12%;opacity:.11;mix-blend-mode:soft-light;background-size:160px 160px}
 .story-astral-mark{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid rgba(11,18,27,.55)}
 .story-astral-mark:before,.story-astral-mark:after{content:'';position:absolute;inset:5px;border:1px solid rgba(11,18,27,.42)}
 .story-astral-mark:after{inset:-7px;border:0;border-top:1px solid rgba(11,18,27,.5);border-bottom:1px solid rgba(11,18,27,.5);transform:rotate(45deg)}

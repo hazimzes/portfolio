@@ -295,7 +295,7 @@
         particles.length = 0;
         points.forEach((point, index) => {
             const start = randomInHero();
-            particles.push({ ...start, home: point, start, phase: Math.random() * Math.PI * 2, drift: 4 + Math.random() * 10, size: index % 11 === 0 ? 2.4 : 1.6, accent: index % 29 === 0 });
+            particles.push({ ...start, home: point, start, phase: Math.random() * Math.PI * 2, drift: 4 + Math.random() * 10, size: index % 11 === 0 ? 2.4 : 1.6, accent: index % 29 === 0, glow: index % 41 === 0 });
         });
         introComplete = false;
         morphing = false;
@@ -320,11 +320,21 @@
         ctx.clearRect(0, 0, width, height);
         if (introComplete) {
             ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
             ctx.shadowBlur = 18;
             ctx.shadowColor = 'rgba(200, 107, 62, .28)';
             ctx.fillStyle = 'rgba(200, 107, 62, .16)';
             particles.forEach((particle) => {
                 ctx.fillRect(particle.home.x - 1, particle.home.y + 2, particle.size + 2, particle.size + 2);
+            });
+            particles.forEach((particle) => {
+                if (!particle.glow) return;
+                const pulse = 0.45 + (Math.sin(now * 0.002 + particle.phase) + 1) * 0.27;
+                ctx.globalAlpha = pulse;
+                ctx.shadowBlur = 10 + pulse * 12;
+                ctx.shadowColor = 'rgba(255, 183, 112, .9)';
+                ctx.fillStyle = 'rgba(255, 220, 164, .95)';
+                ctx.fillRect(particle.home.x - 0.7, particle.home.y - 0.7, particle.size + 1.4, particle.size + 1.4);
             });
             ctx.restore();
         }
