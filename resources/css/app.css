@@ -30,9 +30,9 @@
 @media(max-width:800px){.page-shell{width:calc(100% - 28px)}.site-header{padding-inline:14px}.hero-editorial{width:calc(100% - 28px)}}
 
 /* Final hero and marquee refinements */
-.page-shell{width:calc(100% - 24px);max-width:none}
+.page-shell{width:min(1800px,calc(100% - 28px));max-width:1800px}
 .site-header{padding-inline:16px}
-.hero-editorial{max-width:none}
+.hero-editorial{width:100%;max-width:none;padding-inline:clamp(14px,1.25vw,24px)}
 .hero-bottom{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 .hero-intro-line{display:flex;align-items:center;gap:clamp(24px,4vw,70px);min-width:0}
 .hero-intro-line .hero-kicker{white-space:nowrap}

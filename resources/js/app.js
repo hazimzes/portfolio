@@ -309,12 +309,22 @@
                 });
                 morphStart = performance.now();
                 morphing = true;
-            }, 5500);
+            }, 3000);
         }
 
         const elapsed = now - morphStart;
-        const progress = Math.min(elapsed / 2800, 1);
+        const progress = Math.min(elapsed / 2400, 1);
         ctx.clearRect(0, 0, width, height);
+        if (introComplete) {
+            ctx.save();
+            ctx.shadowBlur = 18;
+            ctx.shadowColor = 'rgba(200, 107, 62, .28)';
+            ctx.fillStyle = 'rgba(200, 107, 62, .16)';
+            particles.forEach((particle) => {
+                ctx.fillRect(particle.home.x - 1, particle.home.y + 2, particle.size + 2, particle.size + 2);
+            });
+            ctx.restore();
+        }
         particles.forEach((particle) => {
             let x = particle.x;
             let y = particle.y;
