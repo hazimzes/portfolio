@@ -260,8 +260,8 @@
 
     function randomInHero() {
         return {
-            x: width * (0.04 + Math.random() * 0.92),
-            y: height * (0.04 + Math.random() * 0.92),
+            x: width * (0.01 + Math.random() * 0.98),
+            y: height * (0.01 + Math.random() * 0.98),
         };
     }
 
@@ -346,8 +346,8 @@
                 x = particle.home.x;
                 y = particle.home.y;
             }
-            ctx.fillStyle = particle.accent ? '#ff572d' : '#c5c1b9';
-            ctx.globalAlpha = particle.accent ? 0.9 : (introComplete ? 0.72 : 0.48);
+            ctx.fillStyle = particle.accent ? '#c86b3e' : '#7f8989';
+            ctx.globalAlpha = particle.accent ? 0.78 : (introComplete ? 0.58 : 0.36);
             ctx.fillRect(x, y, particle.size, particle.size);
         });
         ctx.globalAlpha = 1;

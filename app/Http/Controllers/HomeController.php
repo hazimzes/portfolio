@@ -128,7 +128,7 @@ class HomeController extends Controller
             ],
             [
                 'degree' => 'Foundation in Computer Science',
-                'school' => 'Kolej Matrikulasi Selangor · CGPA 3.54 / 4.00',
+                'school' => 'Kolej Matrikulasi Selangor',
                 'period' => 'AUG 2020 — JUN 2022',
             ],
         ];

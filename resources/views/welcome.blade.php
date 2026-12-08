@@ -5,7 +5,7 @@
         <a href="{{ asset('files/resume.pdf') }}" download="Hazim_Shah_Resume.pdf" class="header-cta">Download CV <span>↗</span></a>
     </header>
     <main id="top">
-        <section class="hero-editorial page-shell"><canvas class="hero-particle-canvas" aria-hidden="true"></canvas>
+        <section class="hero-editorial page-shell"><canvas class="hero-particle-canvas" aria-hidden="true"></canvas><div class="hero-atmosphere" aria-hidden="true"><span class="hero-lightning hero-lightning-one"></span><span class="hero-lightning hero-lightning-two"></span></div>
             <div class="hero-lockup"><div class="hero-name-stage"><h1 class="hero-name" aria-label="Hazim Shah" style="visibility:hidden">HAZIM SHAH</h1></div></div>
             <div class="hero-bottom"><div class="hero-intro-line"><div class="hero-kicker"><span class="accent-dot"></span> FULL-STACK DEVELOPER <span class="kicker-rule"></span> KUALA LUMPUR, MY</div></div><a href="{{ url('/') }}#work" class="circle-link" aria-label="Scroll to selected work">↓</a></div>
         </section>

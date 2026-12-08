@@ -53,3 +53,11 @@
 .story-astral-mark:before,.story-astral-mark:after{content:'';position:absolute;inset:5px;border:1px solid rgba(11,18,27,.42)}
 .story-astral-mark:after{inset:-7px;border:0;border-top:1px solid rgba(11,18,27,.5);border-bottom:1px solid rgba(11,18,27,.5);transform:rotate(45deg)}
 @media(max-width:800px){.story-astral-mark{position:relative;left:auto;top:auto;grid-row:2;justify-self:center;transform:rotate(45deg);margin:-15px 0 0}}
+.story-grid{position:relative}
+.story-astral-mark{left:45%;top:43%}
+.hero-atmosphere{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hero-lightning{position:absolute;display:block;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent 0%,rgba(200,107,62,.05) 18%,rgba(239,177,106,.5) 50%,rgba(200,107,62,.06) 82%,transparent 100%);filter:blur(7px);opacity:.34;transform-origin:center;will-change:transform}
+.hero-lightning-one{width:52%;left:-10%;top:34%;transform:rotate(-18deg);animation:heroLightSweep 15s ease-in-out infinite}
+.hero-lightning-two{width:42%;right:-8%;top:68%;transform:rotate(22deg);animation:heroLightSweep 19s ease-in-out -7s infinite reverse}
+@keyframes heroLightSweep{0%,100%{transform:translate3d(-7%,0,0) rotate(-18deg) scaleX(.82)}50%{transform:translate3d(125%,8%,0) rotate(-12deg) scaleX(1.15)}}
+@media(max-width:800px){.story-astral-mark{left:auto;top:auto}.hero-lightning{opacity:.24}}
