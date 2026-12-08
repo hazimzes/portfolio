@@ -97,7 +97,7 @@
                     navLinks.forEach((link) => {
                         link.style.color = '';
                         if (link.getAttribute('href') === `#${entry.target.id}`) {
-                            link.style.color = '#ec4899';
+                            link.style.color = '#ff572d';
                         }
                     });
                 }
@@ -321,10 +321,7 @@
     function closeModal() {
         modal.classList.remove('modal-open');
         document.body.classList.remove('modal-active');
-
-        modal.addEventListener('transitionend', () => {
-            modal.style.display = 'none';
-        }, { once: true });
+        modal.style.display = 'none';
     }
 
     /* ── Render Gallery ─────────────────────────── */
