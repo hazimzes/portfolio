@@ -254,6 +254,7 @@
     let morphing = false;
     let introComplete = false;
     let introScheduled = false;
+    let introTimer = null;
     let width = 0;
     let height = 0;
 
@@ -281,6 +282,7 @@
         ctx.fillText('HAZIM SHAH', width / 2, height / 2);
 
         const image = ctx.getImageData(0, 0, width * dpr, height * dpr);
+        ctx.clearRect(0, 0, width, height);
         const stride = Math.max(4, Math.round(fontSize / 34));
         points = [];
         for (let y = 0; y < height; y += stride) {
@@ -298,18 +300,19 @@
         introComplete = false;
         morphing = false;
         introScheduled = false;
+        if (introTimer) window.clearTimeout(introTimer);
     }
 
     function draw(now) {
         if (!introComplete && !morphing && !introScheduled && particles.length) {
             introScheduled = true;
-            setTimeout(() => {
+            introTimer = setTimeout(() => {
                 particles.forEach((particle) => {
-                    particle.start = { x: particle.x, y: particle.y };
+                    particle.start = { x: particle.currentX, y: particle.currentY };
                 });
                 morphStart = performance.now();
                 morphing = true;
-            }, 3000);
+            }, 1800);
         }
 
         const elapsed = now - morphStart;
@@ -333,8 +336,10 @@
                 x = particle.start.x + (particle.home.x - particle.start.x) * eased;
                 y = particle.start.y + (particle.home.y - particle.start.y) * eased;
             } else if (!introComplete) {
-                x += Math.sin(now * .00045 + particle.phase) * particle.drift;
-                y += Math.cos(now * .00035 + particle.phase) * particle.drift;
+                x = particle.x + Math.sin(now * .00045 + particle.phase) * particle.drift;
+                y = particle.y + Math.cos(now * .00035 + particle.phase) * particle.drift;
+                particle.currentX = x;
+                particle.currentY = y;
             } else {
                 x = particle.home.x;
                 y = particle.home.y;
