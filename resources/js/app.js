@@ -252,6 +252,8 @@
     let points = [];
     let morphStart = 0;
     let morphing = false;
+    let introComplete = false;
+    let introScheduled = false;
     let width = 0;
     let height = 0;
 
@@ -291,44 +293,56 @@
         particles.length = 0;
         points.forEach((point, index) => {
             const start = randomInHero();
-            particles.push({ ...start, home: point, scatter: randomInHero(), size: index % 11 === 0 ? 2.4 : 1.6, accent: index % 29 === 0 });
+            particles.push({ ...start, home: point, start, phase: Math.random() * Math.PI * 2, drift: 4 + Math.random() * 10, size: index % 11 === 0 ? 2.4 : 1.6, accent: index % 29 === 0 });
         });
-        morphing = true;
-        morphStart = performance.now() - 360;
-    }
-
-    function pulse() {
-        if (morphing) return;
-        particles.forEach((particle) => { particle.scatter = randomInHero(); });
-        morphing = true;
-        morphStart = performance.now();
+        introComplete = false;
+        morphing = false;
+        introScheduled = false;
     }
 
     function draw(now) {
+        if (!introComplete && !morphing && !introScheduled && particles.length) {
+            introScheduled = true;
+            setTimeout(() => {
+                particles.forEach((particle) => {
+                    particle.start = { x: particle.x, y: particle.y };
+                });
+                morphStart = performance.now();
+                morphing = true;
+            }, 5500);
+        }
+
         const elapsed = now - morphStart;
-        const progress = Math.min(elapsed / 900, 1);
-        const eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+        const progress = Math.min(elapsed / 2800, 1);
         ctx.clearRect(0, 0, width, height);
         particles.forEach((particle) => {
-            const source = progress < 0.42 ? particle.home : particle.scatter;
-            const target = progress < 0.42 ? particle.scatter : particle.home;
-            const phase = progress < 0.42 ? progress / 0.42 : (progress - 0.42) / 0.58;
-            const x = source.x + (target.x - source.x) * Math.min(phase, 1);
-            const y = source.y + (target.y - source.y) * Math.min(phase, 1);
+            let x = particle.x;
+            let y = particle.y;
+            if (morphing) {
+                const eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+                x = particle.start.x + (particle.home.x - particle.start.x) * eased;
+                y = particle.start.y + (particle.home.y - particle.start.y) * eased;
+            } else if (!introComplete) {
+                x += Math.sin(now * .00045 + particle.phase) * particle.drift;
+                y += Math.cos(now * .00035 + particle.phase) * particle.drift;
+            } else {
+                x = particle.home.x;
+                y = particle.home.y;
+            }
             ctx.fillStyle = particle.accent ? '#ff572d' : '#c5c1b9';
-            ctx.globalAlpha = particle.accent ? 0.9 : 0.72;
+            ctx.globalAlpha = particle.accent ? 0.9 : (introComplete ? 0.72 : 0.48);
             ctx.fillRect(x, y, particle.size, particle.size);
         });
         ctx.globalAlpha = 1;
-        if (progress >= 1) morphing = false;
+        if (morphing && progress >= 1) {
+            morphing = false;
+            introComplete = true;
+        }
         requestAnimationFrame(draw);
     }
 
     document.fonts.ready.then(buildPoints);
     new ResizeObserver(buildPoints).observe(stage);
-    stage.addEventListener('pointerenter', pulse, { passive: true });
-    stage.addEventListener('touchstart', pulse, { passive: true });
-    setTimeout(pulse, 1600);
     requestAnimationFrame(draw);
 })();
 
