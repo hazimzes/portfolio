@@ -208,26 +208,97 @@
 
 
 /* ─────────────────────────────────────────────────────────
-   6. VINTAGE PIXEL TILE ANIMATION on Hero Name
+   6. PARTICLE MORPHING HERO NAME
 ───────────────────────────────────────────────────────── */
-(function initPixelName() {
-    const hero = document.querySelector('.hero-name');
-    if (!hero) return;
+(function initParticleName() {
+    const stage = document.querySelector('.hero-name-stage');
+    const canvas = document.querySelector('.hero-particle-canvas');
+    if (!stage || !canvas) return;
 
-    let timer;
-    function pulse() {
-        if (timer) return;
-        hero.classList.add('pixel-active');
-        timer = setTimeout(() => {
-            hero.classList.remove('pixel-active');
-            timer = null;
-        }, 480);
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    let points = [];
+    let morphStart = 0;
+    let morphing = false;
+    let width = 0;
+    let height = 0;
+
+    function randomAround(point, distance = 24) {
+        return {
+            x: point.x + (Math.random() - 0.5) * distance,
+            y: point.y + (Math.random() - 0.5) * distance,
+        };
     }
 
-    hero.addEventListener('mouseenter', pulse);
-    hero.addEventListener('touchstart', pulse, { passive: true });
-    setTimeout(pulse, 1400);
-    setInterval(pulse, 7000);
+    function buildPoints() {
+        width = stage.clientWidth;
+        height = stage.clientHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const fontSize = Math.min(190, Math.max(70, width / 7.2));
+        ctx.clearRect(0, 0, width, height);
+        ctx.font = `600 ${fontSize}px Oswald, Arial Narrow, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#f3f1ed';
+        ctx.fillText('HAZIM SHAH', width / 2, height / 2);
+
+        const image = ctx.getImageData(0, 0, width * dpr, height * dpr);
+        const stride = Math.max(4, Math.round(fontSize / 34));
+        points = [];
+        for (let y = 0; y < height; y += stride) {
+            for (let x = 0; x < width; x += stride) {
+                const alpha = image.data[((Math.floor(y * dpr) * canvas.width) + Math.floor(x * dpr)) * 4 + 3];
+                if (alpha > 100) points.push({ x, y });
+            }
+        }
+
+        particles.length = 0;
+        points.forEach((point, index) => {
+            const start = { x: width / 2 + (Math.random() - 0.5) * width * 0.75, y: height / 2 + (Math.random() - 0.5) * height * 1.5 };
+            particles.push({ ...start, home: point, scatter: randomAround(point, 34), size: index % 11 === 0 ? 2.4 : 1.6, accent: index % 29 === 0 });
+        });
+        morphing = true;
+        morphStart = performance.now() - 360;
+    }
+
+    function pulse() {
+        if (morphing) return;
+        particles.forEach((particle) => { particle.scatter = randomAround(particle.home, 42); });
+        morphing = true;
+        morphStart = performance.now();
+    }
+
+    function draw(now) {
+        const elapsed = now - morphStart;
+        const progress = Math.min(elapsed / 900, 1);
+        const eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach((particle) => {
+            const source = progress < 0.42 ? particle.home : particle.scatter;
+            const target = progress < 0.42 ? particle.scatter : particle.home;
+            const phase = progress < 0.42 ? progress / 0.42 : (progress - 0.42) / 0.58;
+            const x = source.x + (target.x - source.x) * Math.min(phase, 1);
+            const y = source.y + (target.y - source.y) * Math.min(phase, 1);
+            ctx.fillStyle = particle.accent ? '#ff572d' : '#c5c1b9';
+            ctx.globalAlpha = particle.accent ? 0.9 : 0.72;
+            ctx.fillRect(x, y, particle.size, particle.size);
+        });
+        ctx.globalAlpha = 1;
+        if (progress >= 1) morphing = false;
+        requestAnimationFrame(draw);
+    }
+
+    document.fonts.ready.then(buildPoints);
+    new ResizeObserver(buildPoints).observe(stage);
+    stage.addEventListener('mouseenter', pulse);
+    stage.addEventListener('touchstart', pulse, { passive: true });
+    setTimeout(pulse, 1600);
+    setInterval(pulse, 7600);
+    requestAnimationFrame(draw);
 })();
 
 
