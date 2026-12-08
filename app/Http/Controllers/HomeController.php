@@ -14,77 +14,80 @@ class HomeController extends Controller
     {
         $projects = [
             [
-                'id'          => 'corporate-website',
-                'title'       => 'CORPORATE WEBSITE',
-                'description' => 'Main company corporate website for Hijrah Group — built on WordPress with custom theme development, responsive design, and content management system.',
-                'details'     => 'Developed the official corporate website for Hijrah Group to establish a professional online presence. The project involved setting up a fully customised WordPress environment with a bespoke theme tailored to the company\'s branding guidelines. Key deliverables included a responsive multi-page layout, a content management system for non-technical staff, and SEO-optimised page structures.',
-                'role'        => 'Lead Frontend & WordPress Developer',
-                'challenges'  => 'Translating the company\'s brand identity into a pixel-perfect WordPress theme without a starter framework. Ensuring cross-browser consistency and mobile responsiveness across all pages.',
-                'image'       => asset('images/projects/corporate-website/ss-1.png'),
+                'id'          => 'live-monitoring-platform',
+                'title'       => 'LIVE MONITORING PLATFORM',
+                'description' => 'Modular device-monitoring platform covering company access, incidents, live streams, approvals, verification and subscriptions.',
+                'details'     => 'Delivered end-to-end features for TrackerHero through the K-Youth Program using Laravel, React/Inertia, MySQL and Redis. Built modular APIs, migrations, queues, events, role-based access, automated tests and device monitoring workflows.',
+                'role'        => 'Full Stack Developer',
+                'challenges'  => 'Connecting real device protocols and live-stream workflows while keeping access, feature limits and incident monitoring reliable across a modular platform.',
+                'image'       => null,
                 'src'         => null,
                 'live'        => 'https://grouphijrah.com.my/', // ← paste corporate website URL
-                'tags'        => ['WordPress', 'PHP', 'CSS', 'CMS'],
-                'year'        => '2025',
-                'gallery'     => [
-                    asset('images/projects/corporate-website/ss-1.png'),
-                    // add more: asset('images/projects/corporate-website/ss-2.png'),
-                ],
+                'tags'        => ['Laravel', 'React/Inertia', 'MySQL', 'Redis', 'REST API'],
+                'year'        => '2026',
+                'gallery'     => [],
             ],
             [
-                'id'          => 'project-management-system',
-                'title'       => 'PROJECT MANAGEMENT SYSTEM',
-                'description' => 'Internal project management system with role-based access control (RBAC), task tracking, team collaboration, and full Blade UI — built entirely with Laravel.',
-                'details'     => 'A comprehensive internal tool built for Hijrah Group to manage projects, tasks, and team members in one centralised platform. The system features a granular role-based access control layer (Admin, Manager, Staff), a task board with status tracking, file attachments, comment threads per task, and a real-time activity log. The entire UI is server-rendered using Laravel Blade with no external JS framework.',
-                'role'        => 'Full Stack Developer (Solo)',
-                'challenges'  => 'Designing a flexible RBAC system that could accommodate future role additions without breaking existing permission logic. Handling file uploads securely and implementing an activity feed that remained performant as records grew.',
-                'image'       => asset('images/projects/project-management-system/ss-1.png'),
+                'id'          => 'confidential-tender-platform',
+                'title'       => 'CONFIDENTIAL TENDER PLATFORM',
+                'description' => 'Tender workflows for discovery, document processing, eligibility checks, bid preparation, alerts and billing.',
+                'details'     => 'Built modular workflows for TrackerHero covering tender discovery, validation, company access boundaries, document features, billing and platform operations. Added unit and architecture tests across tender, eligibility, document and billing modules.',
+                'role'        => 'Full Stack Developer',
+                'challenges'  => 'Designing clear company boundaries and dependable document-related workflows while maintaining test coverage across interconnected tender and billing modules.',
+                'image'       => null,
                 'src'         => null,
                 'live'        => null, // restricted — internal system, no public URL
-                'tags'        => ['Laravel', 'PHP', 'RBAC', 'Blade', 'MySQL'],
-                'year'        => '2025',
-                'gallery'     => [
-                    asset('images/projects/project-management-system/ss-1.png'),
-                    asset('images/projects/project-management-system/ss-2.png'),
-                    asset('images/projects/project-management-system/ss-3.png'),
-                    asset('images/projects/project-management-system/ss-4.png'),
-                ],
-            ],
-            [
-                'id'          => 'ecommerce-platform',
-                'title'       => 'E-COMMERCE PLATFORM',
-                'description' => 'Full-featured e-commerce system with product listings, cart, order management, and integrated payment gateway — built on Laravel with MySQL backend.',
-                'details'     => 'A production e-commerce platform for Hijrah Group enabling online product sales with a full shopping lifecycle — from browsing and cart management to checkout and order fulfilment. Features include product category management, image galleries per product, an integrated payment gateway for real-time transactions, order status tracking for customers, and a vendor dashboard for inventory and sales reporting.',
-                'role'        => 'Full Stack Developer',
-                'challenges'  => 'Integrating the payment gateway webhook reliably in a shared hosting environment. Managing stock inventory atomically to prevent overselling under concurrent checkout conditions.',
-                'image'       => asset('images/projects/ecommerce-platform/ss-1.png'),
-                'src'         => null,
-                'live'        => 'https://hijrahmall.grouphijrah.com.my/', // ← paste e-commerce URL
-                'tags'        => ['Laravel', 'PHP', 'Payment API', 'MySQL'],
+                'tags'        => ['Laravel', 'React/Inertia', 'MySQL', 'Redis', 'Testing'],
                 'year'        => '2026',
-                'gallery'     => [
-                    asset('images/projects/ecommerce-platform/ss-1.png'),
-                ],
+                'gallery'     => [],
             ],
             [
-                'id'          => 'hall-booking-system',
-                'title'       => 'HALL BOOKING SYSTEM',
-                'description' => 'Online hall reservation platform with availability calendar, booking management, payment gateway integration, and admin approval workflow.',
-                'details'     => 'A web-based hall reservation system allowing customers to view availability, select time slots, and pay online for venue bookings. The admin panel provides a full booking management interface with approval/rejection workflows, calendar views, and exportable reports. Payment is handled via integrated gateway with automatic confirmation emails sent upon successful transactions.',
+                'id'          => 'venue-booking-platform',
+                'title'       => 'VENUE BOOKING PLATFORM',
+                'description' => 'Venue and facility booking with availability, guest bookings, QR verification, approvals, notifications and payment callbacks.',
+                'details'     => 'Implemented hall and facility booking for Hijrah Group with availability checks, guest bookings, confirmation, cancellation, QR verification, role-aware admin and vendor APIs, approval workflows and multilingual translation.',
                 'role'        => 'Full Stack Developer',
-                'challenges'  => 'Building a reliable slot-conflict detection algorithm to prevent double bookings across overlapping time ranges. Handling payment failure edge cases gracefully while holding slot reservations temporarily.',
+                'challenges'  => 'Handling overlapping availability, payment callbacks and approval states while preparing the system for shared-hosting production deployment.',
                 'image'       => asset('images/projects/hall-booking-system/ss-1.png'),
                 'src'         => null,
-                'live'        => 'https://mbs.hijrahgroup.com.my/', // ← paste hall booking URL
-                'tags'        => ['Laravel', 'PHP', 'Payment API', 'MySQL'],
+                'live'        => 'https://hijrahmall.grouphijrah.com.my/', // ← paste e-commerce URL
+                'tags'        => ['Laravel', 'PHP', 'Blade', 'JavaScript', 'CHIP API'],
                 'year'        => '2026',
                 'gallery'     => [
                     asset('images/projects/hall-booking-system/ss-1.png'),
-                    asset('images/projects/hall-booking-system/ss-2.png'),
+                ],
+            ],
+            [
+                'id'          => 'internal-project-management-system',
+                'title'       => 'INTERNAL PROJECT MANAGEMENT SYSTEM',
+                'description' => 'Internal project workflows and records with full-stack CRUD, role-based permissions and a Laravel/MySQL foundation.',
+                'details'     => 'Delivered an internal system for corporate project workflows and records at Hijrah Group. Built full-stack CRUD features, relational database schemas, role-based permissions and responsive interfaces using Laravel, PHP, MySQL and JavaScript.',
+                'role'        => 'Full Stack Developer',
+                'challenges'  => 'Designing a permission model that supported multi-role workflows while keeping everyday project operations straightforward for users.',
+                'image'       => asset('images/projects/project-management-system/ss-1.png'),
+                'src'         => null,
+                'live'        => null,
+                'tags'        => ['Laravel', 'PHP', 'MySQL', 'JavaScript', 'RBAC'],
+                'year'        => '2026',
+                'gallery'     => [
+                    asset('images/projects/project-management-system/ss-1.png'),
+                    asset('images/projects/project-management-system/ss-2.png'),
                 ],
             ],
         ];
 
         $experiences = [
+            [
+                'role'    => 'FULL STACK DEVELOPER',
+                'company' => 'TRACKERHERO / K-YOUTH PROGRAM',
+                'period'  => 'JUL 2026 — NOV 2026',
+                'bullets' => [
+                    'Delivered end-to-end features for a modular Laravel platform covering company access, device monitoring, incidents, live streams, approvals, verification and subscriptions.',
+                    'Built Laravel modules, React/Inertia interfaces, migrations, APIs, queues, events and automated tests.',
+                    'Implemented device limits, feature gating, incident monitoring and subscription administration.',
+                    'Integrated and tested MediaMTX, ONVIF and RTSP device protocols with real hardware.',
+                ],
+            ],
             [
                 'role'    => 'IT & SALES CONSULTANT (FULL STACK DEV)',
                 'company' => 'HIJRAH GROUP // ON-SITE',
@@ -110,13 +113,27 @@ class HomeController extends Controller
         ];
 
         $skills = [
-            'PROGRAMMING & FRAMEWORKS' => ['PHP', 'Laravel', 'JavaScript', 'Java', 'C#', 'HTML', 'CSS', 'Tailwind CSS', 'Unity (C#)'],
-            'IDES & TOOLS'             => ['VS Code', 'Android Studio', 'Visual Studio', 'Eclipse', 'Unity Editor', 'Blender', 'Adobe Animate'],
-            'DATABASE MANAGEMENT'      => ['MySQL', 'Firebase Realtime DB', 'Microsoft Access'],
-            'VERSION CONTROL'          => ['Git', 'GitHub'],
+            'LANGUAGES'                => ['PHP', 'JavaScript', 'SQL', 'Java', 'C#', 'HTML5', 'CSS3'],
+            'FRAMEWORKS'               => ['Laravel', 'React', 'Inertia.js', 'Tailwind CSS', 'Bootstrap', 'Blade', 'Vite', 'Unity'],
+            'DATABASES'                => ['MySQL', 'MariaDB', 'SQLite', 'Redis', 'Firebase Realtime DB', 'Microsoft Access'],
+            'ENGINEERING'              => ['REST APIs', 'MVC', 'CRUD', 'RBAC', 'Authentication', 'i18n', 'Webhooks', 'Queues', 'Automated Testing'],
+            'TOOLS & INTEGRATIONS'     => ['Git', 'GitHub', 'Docker Compose', 'Composer', 'npm', 'PHPUnit', 'Pest', 'CHIP', 'MediaMTX', 'ONVIF', 'RTSP'],
         ];
 
-        return view('welcome', compact('projects', 'experiences', 'skills'));
+        $education = [
+            [
+                'degree' => 'Bachelor of Software Engineering (Multimedia System Development) with Honours',
+                'school' => 'Universiti Kebangsaan Malaysia (UKM), Bangi, Selangor',
+                'period' => 'AUG 2022 — 2026',
+            ],
+            [
+                'degree' => 'Foundation in Computer Science',
+                'school' => 'Kolej Matrikulasi Selangor · CGPA 3.54 / 4.00',
+                'period' => 'AUG 2020 — JUN 2022',
+            ],
+        ];
+
+        return view('welcome', compact('projects', 'experiences', 'skills', 'education'));
     }
 
     public function contact(Request $request): JsonResponse
