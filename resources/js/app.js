@@ -208,57 +208,26 @@
 
 
 /* ─────────────────────────────────────────────────────────
-   6. TERMINAL GLITCH on Hero Name — hover + touch + mobile auto-play
+   6. VINTAGE PIXEL TILE ANIMATION on Hero Name
 ───────────────────────────────────────────────────────── */
-(function initGlitch() {
-    const hero = document.querySelector('#hero h1');
+(function initPixelName() {
+    const hero = document.querySelector('.hero-name');
     if (!hero) return;
 
-    const chars = '!@#$%^&*<>?/\\|[]{}~`';
-    let glitchInterval = null;
-
-    function runGlitch() {
-        if (glitchInterval) return;
-        let count = 0;
-        const spans = hero.querySelectorAll('span');
-        const originals = Array.from(spans).map((s) => s.textContent);
-
-        glitchInterval = setInterval(() => {
-            spans.forEach((span, i) => {
-                if (Math.random() > 0.7) {
-                    span.textContent = span.textContent
-                        .split('')
-                        .map((c) => (c !== ' ' && Math.random() > 0.6 ? chars[Math.floor(Math.random() * chars.length)] : c))
-                        .join('');
-                } else {
-                    span.textContent = originals[i];
-                }
-            });
-
-            count++;
-            if (count > 10) {
-                clearInterval(glitchInterval);
-                glitchInterval = null;
-                spans.forEach((span, i) => { span.textContent = originals[i]; });
-            }
-        }, 60);
+    let timer;
+    function pulse() {
+        if (timer) return;
+        hero.classList.add('pixel-active');
+        timer = setTimeout(() => {
+            hero.classList.remove('pixel-active');
+            timer = null;
+        }, 480);
     }
 
-    // Desktop: trigger on hover
-    hero.addEventListener('mouseenter', runGlitch);
-
-    // Mobile/touch: trigger on tap
-    hero.addEventListener('touchstart', (e) => {
-        e.preventDefault();
-        runGlitch();
-    }, { passive: false });
-
-    // Mobile auto-play: run once on load, then repeat every 6s
-    const isTouchDevice = () => window.matchMedia('(hover: none)').matches;
-    if (isTouchDevice()) {
-        setTimeout(runGlitch, 1200);
-        setInterval(() => { if (!glitchInterval) runGlitch(); }, 6000);
-    }
+    hero.addEventListener('mouseenter', pulse);
+    hero.addEventListener('touchstart', pulse, { passive: true });
+    setTimeout(pulse, 1400);
+    setInterval(pulse, 7000);
 })();
 
 
