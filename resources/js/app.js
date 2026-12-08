@@ -111,7 +111,31 @@
 
 
 /* ─────────────────────────────────────────────────────────
-   5. CONTACT FORM — Real Laravel Mail submission
+   5. GITHUB PAGES — Keep the public URL free of index.html
+───────────────────────────────────────────────────────── */
+(function initCleanHashNavigation() {
+    const isPagesSite = window.location.pathname.includes('/portfolio');
+    const basePath = isPagesSite ? '/portfolio/' : '/';
+
+    if (window.location.pathname.endsWith('/index.html')) {
+        window.history.replaceState({}, '', `${basePath}${window.location.hash}`);
+    }
+
+    document.querySelectorAll('a[href*="index.html#"], a[href^="#"]').forEach((link) => {
+        const hash = new URL(link.href, window.location.href).hash;
+        if (!hash) return;
+
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            window.history.pushState({}, '', `${basePath}${hash}`);
+            document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+})();
+
+
+/* ─────────────────────────────────────────────────────────
+   6. CONTACT FORM — Real Laravel Mail submission
 ───────────────────────────────────────────────────────── */
 (function initContactForm() {
     const form = document.getElementById('contact-form');
