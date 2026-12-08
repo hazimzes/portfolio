@@ -259,8 +259,8 @@
 
     function randomInHero() {
         return {
-            x: width * (0.15 + Math.random() * 0.7),
-            y: height * (0.15 + Math.random() * 0.7),
+            x: width * (0.04 + Math.random() * 0.92),
+            y: height * (0.04 + Math.random() * 0.92),
         };
     }
 
