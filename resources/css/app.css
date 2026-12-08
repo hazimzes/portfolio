@@ -39,3 +39,11 @@
 .hero-intro{max-width:340px}
 .marquee-content{justify-content:flex-start;flex:0 0 auto;padding-right:0}
 @media(max-width:800px){.page-shell{width:calc(100% - 28px)}.hero-intro-line{flex-direction:column;align-items:flex-start;gap:12px}.hero-intro-line .hero-kicker{white-space:normal}.hero-bottom{grid-template-columns:1fr auto}}
+
+/* Final polish */
+.experience-section,.education-section{background:var(--navy-deep)}
+.film-grain{opacity:.055;background-size:180px 180px}
+.story-astral-mark{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid rgba(11,18,27,.55)}
+.story-astral-mark:before,.story-astral-mark:after{content:'';position:absolute;inset:5px;border:1px solid rgba(11,18,27,.42)}
+.story-astral-mark:after{inset:-7px;border:0;border-top:1px solid rgba(11,18,27,.5);border-bottom:1px solid rgba(11,18,27,.5);transform:rotate(45deg)}
+@media(max-width:800px){.story-astral-mark{position:relative;left:auto;top:auto;grid-row:2;justify-self:center;transform:rotate(45deg);margin:-15px 0 0}}
