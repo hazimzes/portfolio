@@ -61,3 +61,5 @@
 .hero-lightning-two{width:42%;right:-8%;top:68%;transform:rotate(22deg);animation:heroLightSweep 19s ease-in-out -7s infinite reverse}
 @keyframes heroLightSweep{0%,100%{transform:translate3d(-7%,0,0) rotate(-18deg) scaleX(.82)}50%{transform:translate3d(125%,8%,0) rotate(-12deg) scaleX(1.15)}}
 @media(max-width:800px){.story-astral-mark{left:auto;top:auto}.hero-lightning{opacity:.24}}
+.marquee-star{width:13px!important;height:13px;margin:0 28px!important;background:var(--orange);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);font-size:0!important}
+@media(max-width:800px){.marquee-star{width:10px!important;height:10px;margin:0 16px!important}}
