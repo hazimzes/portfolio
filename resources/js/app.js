@@ -243,7 +243,7 @@
    6. PARTICLE MORPHING HERO NAME
 ───────────────────────────────────────────────────────── */
 (function initParticleName() {
-    const stage = document.querySelector('.hero-name-stage');
+    const stage = document.querySelector('.hero-editorial');
     const canvas = document.querySelector('.hero-particle-canvas');
     if (!stage || !canvas) return;
 
@@ -255,10 +255,10 @@
     let width = 0;
     let height = 0;
 
-    function randomAround(point, distance = 24) {
+    function randomInHero() {
         return {
-            x: point.x + (Math.random() - 0.5) * distance,
-            y: point.y + (Math.random() - 0.5) * distance,
+            x: width * (0.15 + Math.random() * 0.7),
+            y: height * (0.15 + Math.random() * 0.7),
         };
     }
 
@@ -290,8 +290,8 @@
 
         particles.length = 0;
         points.forEach((point, index) => {
-            const start = { x: width / 2 + (Math.random() - 0.5) * width * 0.75, y: height / 2 + (Math.random() - 0.5) * height * 1.5 };
-            particles.push({ ...start, home: point, scatter: randomAround(point, 34), size: index % 11 === 0 ? 2.4 : 1.6, accent: index % 29 === 0 });
+            const start = randomInHero();
+            particles.push({ ...start, home: point, scatter: randomInHero(), size: index % 11 === 0 ? 2.4 : 1.6, accent: index % 29 === 0 });
         });
         morphing = true;
         morphStart = performance.now() - 360;
@@ -299,7 +299,7 @@
 
     function pulse() {
         if (morphing) return;
-        particles.forEach((particle) => { particle.scatter = randomAround(particle.home, 42); });
+        particles.forEach((particle) => { particle.scatter = randomInHero(); });
         morphing = true;
         morphStart = performance.now();
     }
@@ -326,10 +326,9 @@
 
     document.fonts.ready.then(buildPoints);
     new ResizeObserver(buildPoints).observe(stage);
-    stage.addEventListener('mouseenter', pulse);
+    stage.addEventListener('pointerenter', pulse, { passive: true });
     stage.addEventListener('touchstart', pulse, { passive: true });
     setTimeout(pulse, 1600);
-    setInterval(pulse, 7600);
     requestAnimationFrame(draw);
 })();
 
