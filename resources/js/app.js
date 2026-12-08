@@ -296,10 +296,14 @@
         particles.length = 0;
         points.forEach((point, index) => {
             const start = randomInHero();
-            const ambient = index % 9 === 0;
-            particles.push({ ...start, home: point, start, phase: Math.random() * Math.PI * 2, drift: 4 + Math.random() * 10, size: index % 11 === 0 ? 2.4 : 1.6, accent: index % 29 === 0, glow: index % 41 === 0, ambient, currentX: start.x, currentY: start.y });
+            particles.push({ ...start, home: point, start, phase: Math.random() * Math.PI * 2, drift: 4 + Math.random() * 10, size: index % 11 === 0 ? 2.4 : 1.6, accent: index % 29 === 0, glow: index % 41 === 0, ambient: false, currentX: start.x, currentY: start.y });
         });
-        hasAmbientParticles = particles.some((particle) => particle.ambient);
+        const ambientCount = Math.max(28, Math.round(points.length * 0.1));
+        for (let index = 0; index < ambientCount; index += 1) {
+            const start = randomInHero();
+            particles.push({ ...start, home: null, start, phase: Math.random() * Math.PI * 2, drift: 5 + Math.random() * 12, size: index % 7 === 0 ? 2 : 1.4, accent: index % 13 === 0, glow: false, ambient: true, currentX: start.x, currentY: start.y });
+        }
+        hasAmbientParticles = ambientCount > 0;
         introComplete = false;
         morphing = false;
         introScheduled = false;
@@ -328,7 +332,7 @@
                 if (!particle.glow || particle.ambient) return;
                 const pulse = 0.78;
                 ctx.globalAlpha = pulse;
-                ctx.fillStyle = 'rgba(255, 220, 164, .95)';
+                ctx.fillStyle = 'rgba(200, 107, 62, .95)';
                 ctx.fillRect(particle.home.x - 1, particle.home.y - 1, particle.size + 2, particle.size + 2);
             });
             ctx.restore();
@@ -349,8 +353,10 @@
                 x = particle.home.x;
                 y = particle.home.y;
             }
-            ctx.fillStyle = particle.accent ? '#c86b3e' : '#7f8989';
-            ctx.globalAlpha = particle.accent ? 0.78 : (introComplete ? 0.58 : 0.36);
+            const movingAccent = introComplete && !particle.ambient && Math.sin(now * .0014 + particle.home.x * .018 + particle.home.y * .006) > 0.88;
+            const isAccent = particle.accent || movingAccent;
+            ctx.fillStyle = isAccent ? '#c86b3e' : '#7f8989';
+            ctx.globalAlpha = isAccent ? 0.78 : (introComplete ? 0.58 : 0.36);
             ctx.fillRect(x, y, particle.size, particle.size);
         });
         ctx.globalAlpha = 1;
