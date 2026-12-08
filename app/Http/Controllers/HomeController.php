@@ -20,7 +20,7 @@ class HomeController extends Controller
                 'details'     => 'Delivered end-to-end features for TrackerHero through the K-Youth Program using Laravel, React/Inertia, MySQL and Redis. Built modular APIs, migrations, queues, events, role-based access, automated tests and device monitoring workflows.',
                 'role'        => 'Full Stack Developer',
                 'challenges'  => 'Connecting real device protocols and live-stream workflows while keeping access, feature limits and incident monitoring reliable across a modular platform.',
-                'image'       => null,
+                'image'       => asset('images/projects/live-monitoring-platform/monitoring.png'),
                 'src'         => null,
                 'live'        => 'https://grouphijrah.com.my/', // ← paste corporate website URL
                 'tags'        => ['Laravel', 'React/Inertia', 'MySQL', 'Redis', 'REST API'],
@@ -28,18 +28,20 @@ class HomeController extends Controller
                 'gallery'     => [],
             ],
             [
-                'id'          => 'confidential-tender-platform',
-                'title'       => 'CONFIDENTIAL TENDER PLATFORM',
+                'id'          => 'tender-platform',
+                'title'       => 'TENDER PLATFORM',
                 'description' => 'Tender workflows for discovery, document processing, eligibility checks, bid preparation, alerts and billing.',
                 'details'     => 'Built modular workflows for TrackerHero covering tender discovery, validation, company access boundaries, document features, billing and platform operations. Added unit and architecture tests across tender, eligibility, document and billing modules.',
                 'role'        => 'Full Stack Developer',
                 'challenges'  => 'Designing clear company boundaries and dependable document-related workflows while maintaining test coverage across interconnected tender and billing modules.',
-                'image'       => null,
+                'image'       => asset('images/projects/tender-platform/landing.png'),
                 'src'         => null,
                 'live'        => null, // restricted — internal system, no public URL
                 'tags'        => ['Laravel', 'React/Inertia', 'MySQL', 'Redis', 'Testing'],
                 'year'        => '2026',
-                'gallery'     => [],
+                'gallery'     => [
+                    asset('images/projects/tender-platform/landing.png'),
+                ],
             ],
             [
                 'id'          => 'venue-booking-platform',
