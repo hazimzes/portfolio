@@ -23,7 +23,10 @@ function walk(current) {
     if (!/\.(html|css|js|json|txt|xml)$/.test(entry.name)) continue;
     const source = fs.readFileSync(full, "utf8");
     const rewritten = source.split(host).join(basePath).split(escapedHost).join(escapedBase);
-    if (rewritten !== source) fs.writeFileSync(full, rewritten);
+    // wget --convert-links turns root-page hash links into index.html#...;
+    // use a directory-relative root instead so GitHub Pages keeps the clean URL.
+    const cleaned = rewritten.split('index.html#').join('./#');
+    if (cleaned !== source) fs.writeFileSync(full, cleaned);
   }
 }
 
