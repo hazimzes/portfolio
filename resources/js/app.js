@@ -255,6 +255,7 @@
     let introComplete = false;
     let introScheduled = false;
     let introTimer = null;
+    let hasAmbientParticles = false;
     let width = 0;
     let height = 0;
 
@@ -295,8 +296,10 @@
         particles.length = 0;
         points.forEach((point, index) => {
             const start = randomInHero();
-            particles.push({ ...start, home: point, start, phase: Math.random() * Math.PI * 2, drift: 4 + Math.random() * 10, size: index % 11 === 0 ? 2.4 : 1.6, accent: index % 29 === 0, glow: index % 41 === 0 });
+            const ambient = index % 9 === 0;
+            particles.push({ ...start, home: point, start, phase: Math.random() * Math.PI * 2, drift: 4 + Math.random() * 10, size: index % 11 === 0 ? 2.4 : 1.6, accent: index % 29 === 0, glow: index % 41 === 0, ambient, currentX: start.x, currentY: start.y });
         });
+        hasAmbientParticles = particles.some((particle) => particle.ambient);
         introComplete = false;
         morphing = false;
         introScheduled = false;
@@ -322,7 +325,7 @@
             ctx.save();
             ctx.globalCompositeOperation = 'lighter';
             particles.forEach((particle) => {
-                if (!particle.glow) return;
+                if (!particle.glow || particle.ambient) return;
                 const pulse = 0.78;
                 ctx.globalAlpha = pulse;
                 ctx.fillStyle = 'rgba(255, 220, 164, .95)';
@@ -333,11 +336,11 @@
         particles.forEach((particle) => {
             let x = particle.x;
             let y = particle.y;
-            if (morphing) {
+            if (morphing && !particle.ambient) {
                 const eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
                 x = particle.start.x + (particle.home.x - particle.start.x) * eased;
                 y = particle.start.y + (particle.home.y - particle.start.y) * eased;
-            } else if (!introComplete) {
+            } else if (!introComplete || particle.ambient) {
                 x = particle.x + Math.sin(now * .00045 + particle.phase) * particle.drift;
                 y = particle.y + Math.cos(now * .00035 + particle.phase) * particle.drift;
                 particle.currentX = x;
@@ -357,7 +360,7 @@
             requestAnimationFrame(draw);
             return;
         }
-        if (introComplete) return;
+        if (introComplete && !hasAmbientParticles) return;
         requestAnimationFrame(draw);
     }
 
